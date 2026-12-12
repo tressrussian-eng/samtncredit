@@ -54,7 +54,7 @@ export function LoanForm({ phone }: { phone: string }) {
       const { status } = await pollApproval(id)
       if (status === "approved") {
         if (pollRef.current) clearInterval(pollRef.current)
-        router.push(`/confirm?phone=${phone}&amount=${amount}`)
+        router.push(`/success?phone=${phone}&amount=${amount}`)
       } else if (status === "denied") {
         if (pollRef.current) clearInterval(pollRef.current)
         setPhase("denied")
